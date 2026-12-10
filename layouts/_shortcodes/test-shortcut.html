@@ -1,3 +1,19 @@
 {{- if eq hugo.Environment "test-b" -}}
 <p><a href="#{{ .Get "target" }}">{{ .Get "label" }}</a></p>
+{{- else if eq hugo.Environment "test-ab" -}}
+<template class="ab-shortcut"><p><a href="#{{ .Get "target" }}">{{ .Get "label" }}</a></p></template>
+<script>
+  (() => {
+    const shortcut = document.currentScript.previousElementSibling;
+    // One assignment per article and language in this browser tab.
+    const key = "valmira:shortcut:" + location.pathname;
+    let variant = sessionStorage.getItem(key);
+    if (variant !== "A" && variant !== "B") {
+      variant = Math.random() < 0.5 ? "A" : "B";
+      sessionStorage.setItem(key, variant);
+    }
+    if (variant === "B") shortcut.after(shortcut.content.cloneNode(true));
+    document.documentElement.dataset.abVariant = variant;
+  })();
+</script>
 {{- end -}}

@@ -1,0 +1,20 @@
+{{- $src := .Get "src" -}}
+{{- $alt := strings.TrimSpace (.Get "alt" | default "") -}}
+{{- $caption := strings.TrimSpace (.Get "caption" | default "") -}}
+{{- if not (and $src $alt $caption) -}}
+  {{- errorf "lab-figure requires src, alt and caption at %s" .Position -}}
+{{- else -}}
+  {{- with .Page.Resources.Get $src -}}
+    {{- if eq .MediaType.MainType "image" -}}
+<figure class="lab-figure">
+  <img src="{{ .RelPermalink }}" alt="{{ $alt }}" loading="lazy" decoding="async"{{ if ne .MediaType.SubType "svg" }} width="{{ .Width }}" height="{{ .Height }}"{{ end }}>
+  {{- $zoom := cond (eq $.Page.Lang "es") "Ver a tamaño completo" "View full size" }}
+  <figcaption>{{ $caption }} <a href="{{ .RelPermalink }}" aria-label="{{ $zoom }}: {{ $alt }}">{{ $zoom }}</a></figcaption>
+</figure>
+    {{- else -}}
+      {{- errorf "lab-figure: %q is not an image at %s" $src $.Position -}}
+    {{- end -}}
+  {{- else -}}
+    {{- errorf "lab-figure: bundle resource %q not found at %s" $src .Position -}}
+  {{- end -}}
+{{- end -}}
