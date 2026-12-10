@@ -1,5 +1,5 @@
 ---
-title: "Instalar Oh My Zsh y Powerlevel10k en Ubuntu, Rocky Linux y AlmaLinux sin cambiar aún la shell de inicio"
+title: "Personaliza tu terminal con Oh My Zsh y Powerlevel10k"
 date: 2026-12-10
 description: "Configura Zsh con sugerencias, resaltado de sintaxis y Hack Nerd Font. Prueba el prompt en otra shell y conserva una vía de regreso."
 tags: ["Linux", "Zsh"]
@@ -7,7 +7,7 @@ ShowToc: true
 TocOpen: true
 ---
 
-Para usar Oh My Zsh en estas tres distribuciones no hace falta empezar por `chsh`. Instala el tema y los plugins en tu cuenta, abre Zsh como proceso hijo y comprueba que el prompt funciona. Si un icono aparece como un cuadrado al entrar por SSH, la fuente se elige en el terminal que tienes delante, no en el servidor.
+Para usar Oh My Zsh en Ubuntu, Rocky Linux o AlmaLinux no hace falta empezar por `chsh`. Instala el tema y los plugins en tu cuenta, abre Zsh como proceso hijo y comprueba que el prompt funciona. Si un icono aparece como un cuadrado al entrar por SSH, la fuente se elige en el terminal que tienes delante, no en el servidor.
 
 {{< test-shortcut target="fuente-del-cliente" label="Ir a la configuración de la fuente del cliente" >}}
 
