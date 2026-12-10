@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="262" viewBox="0 0 400 262" role="img" aria-labelledby="title desc">
+  <title id="title">RBAC · Diagrama conceptual / Conceptual diagram</title>
+  <desc id="desc">ES: La cuenta guest vive en default. En el namespace example-a, el RoleBinding guest-reader vincula esa cuenta al Role guest-reader. EN: The guest account lives in default. In the example-a namespace, the guest-reader RoleBinding binds that account to the guest-reader Role.</desc>
+  <style>
+    svg { --bg:#f7faf9; --panel:#ffffff; --ink:#182e35; --muted:#384f58; --accent:#156458; --line:#697e85 }
+    @media (prefers-color-scheme: dark) {
+      svg { --bg:#182328; --panel:#212e33; --ink:#f0f6f5; --muted:#c0d1d4; --accent:#8fdbbe; --line:#9badb2 }
+    }
+    text { fill:var(--ink); font:600 18px system-ui,sans-serif; text-anchor:middle }
+    .key { font:550 16px system-ui,sans-serif; fill:var(--muted) }
+    .name { font:bold 18px ui-monospace,monospace; fill:var(--accent) }
+    .box { fill:var(--panel); stroke:var(--line); stroke-width:1.5 }
+    .link { fill:none; stroke:var(--accent); stroke-width:2; stroke-linecap:round; stroke-linejoin:round }
+    @media (prefers-reduced-motion: no-preference) {
+      .reference { animation:reference-pulse 650ms ease-in-out 1 }
+      @keyframes reference-pulse { 50% { stroke-width:3.5 } }
+    }
+  </style>
+  <rect width="400" height="262" rx="14" fill="var(--bg)"/>
+  <text x="200" y="25" class="key">RBAC · Concepto / Concept</text>
+  <rect class="box" x="100" y="38" width="200" height="57" rx="8"/>
+  <g class="link" aria-hidden="true" transform="translate(110 51)">
+    <rect width="15" height="12" rx="2"/>
+    <path d="M4 4h7M4 8h4"/>
+  </g>
+  <text x="200" y="61">ServiceAccount</text>
+  <text x="200" y="83" class="name">default/guest</text>
+  <path class="link" d="M200 95v13h-96v22m-5-5 5 5 5-5"/>
+  <g transform="translate(12 135)">
+    <rect class="box" width="376" height="114" rx="9"/>
+    <text x="188" y="28"><tspan class="key">namespace · </tspan><tspan class="name">example-a</tspan></text>
+    <path d="M14 43h348" stroke="var(--line)"/>
+    <text x="87" y="71">RoleBinding</text>
+    <text x="87" y="96" class="name">guest-reader</text>
+    <path class="link reference" d="M166 76h43m-5-5 5 5-5 5"/>
+    <text x="289" y="71">Role</text>
+    <text x="289" y="96" class="name">guest-reader</text>
+  </g>
+</svg>

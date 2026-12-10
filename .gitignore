@@ -2,4 +2,5 @@
 /.wrangler/
 /resources/_gen/
 /.hugo_build.lock
+opencode.json*
 PLAN.md
