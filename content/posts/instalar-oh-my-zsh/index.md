@@ -21,10 +21,10 @@ Elige el bloque de tu sistema. **Ubuntu** (incluido el [playground Ubuntu 24.04]
 sudo apt-get update && sudo apt-get install -y zsh git ca-certificates
 ```
 
-**Rocky Linux 9 o AlmaLinux 9:** `util-linux-user` proporciona `chsh` para el cambio opcional de shell de inicio.
+**Rocky Linux 9 o AlmaLinux 9:** `util-linux-user` proporciona `chsh` para el cambio opcional de shell de inicio; `diffutils` proporciona `cmp` para verificar la restauración.
 
 ```bash
-sudo dnf install -y zsh git ca-certificates util-linux-user
+sudo dnf install -y zsh git ca-certificates util-linux-user diffutils
 ```
 
 A partir de aquí, los pasos son comunes a las tres distribuciones.

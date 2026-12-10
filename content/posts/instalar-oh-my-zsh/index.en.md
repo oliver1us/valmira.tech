@@ -22,10 +22,10 @@ Choose the block for your system. **Ubuntu** (including the [Ubuntu 24.04 playgr
 sudo apt-get update && sudo apt-get install -y zsh git ca-certificates
 ```
 
-**Rocky Linux 9 or AlmaLinux 9:** `util-linux-user` provides `chsh` for the optional login shell change.
+**Rocky Linux 9 or AlmaLinux 9:** `util-linux-user` provides `chsh` for the optional login shell change; `diffutils` provides `cmp` to verify the restored files.
 
 ```bash
-sudo dnf install -y zsh git ca-certificates util-linux-user
+sudo dnf install -y zsh git ca-certificates util-linux-user diffutils
 ```
 
 Continue here on all three distributions.
