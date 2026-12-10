@@ -1,5 +1,5 @@
 ---
-title: "Install Oh My Zsh and Powerlevel10k on Ubuntu before changing your login shell"
+title: "Install Oh My Zsh and Powerlevel10k on Ubuntu, Rocky Linux, and AlmaLinux before changing your login shell"
 slug: "install-oh-my-zsh"
 date: 2026-12-10
 description: "Set up Zsh with suggestions, syntax highlighting, and Hack Nerd Font. Try the prompt in a child shell and keep a way back."
@@ -8,17 +8,27 @@ ShowToc: true
 TocOpen: true
 ---
 
-You can use Oh My Zsh on Ubuntu without running `chsh` first. Install the theme and plugins under your account, open Zsh as a child process, and check the prompt. If an icon appears as a square over SSH, choose the font in the terminal in front of you, not on the server.
+You can use Oh My Zsh on all three distributions without running `chsh` first. Install the theme and plugins under your account, open Zsh as a child process, and check the prompt. If an icon appears as a square over SSH, choose the font in the terminal in front of you, not on the server.
 
 {{< test-shortcut target="client-font" label="Jump to the client font setting" >}}
 
-**Requirements:** a local Ubuntu account with Bash, access to the Ubuntu repositories and GitHub, `sudo` for package installation, and an interactive terminal. This guide uses the default location for Zsh startup files (no custom `ZDOTDIR`) and a fresh Oh My Zsh installation. Run the Bash blocks as your own user, in order, and keep that session open until you have tested a new login. If a block fails, stop before the next one.
+**Requirements:** a local account with Bash, access to your distribution’s package repositories and GitHub, `sudo` for package installation, and an interactive terminal. This guide uses the default location for Zsh startup files (no custom `ZDOTDIR`) and a fresh Oh My Zsh installation. Run the Bash blocks as your own user, in order, and keep that session open until you have tested a new login. If a block fails, stop before the next one.
 
 ## Install Zsh and save the previous state
+
+Choose the block for your system. **Ubuntu** (including the [Ubuntu 24.04 playground](https://labs.iximiuz.com/playgrounds/ubuntu-24-04) used for the screenshots):
 
 ```bash
 sudo apt-get update && sudo apt-get install -y zsh git ca-certificates
 ```
+
+**Rocky Linux 9 or AlmaLinux 9:** `util-linux-user` provides `chsh` for the optional login shell change.
+
+```bash
+sudo dnf install -y zsh git ca-certificates util-linux-user
+```
+
+Continue here on all three distributions.
 
 `state` is your private backup directory; `framework` is the standard Oh My Zsh destination. The preparation stops if either destination already contains an installation or backup. Don't delete an existing installation to force this step. Existing configuration files must be regular files, not symlinks.
 
@@ -187,4 +197,4 @@ From Bash, use the backup from the first step. If you closed that session, open 
 )
 ```
 
-This doesn't uninstall packages, repositories, or the client font. You can switch the terminal profile back to its former font without changing Ubuntu. `OK` confirms the account lists the original shell and both files match their previous state. Start a new login before closing your rescue session.
+This doesn't uninstall packages, repositories, or the client font. You can switch the terminal profile back to its former font without changing the server. `OK` confirms the account lists the original shell and both files match their previous state. Start a new login before closing your rescue session.

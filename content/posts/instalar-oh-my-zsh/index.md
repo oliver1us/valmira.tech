@@ -1,5 +1,5 @@
 ---
-title: "Instalar Oh My Zsh y Powerlevel10k en Ubuntu sin cambiar aún la shell de inicio"
+title: "Instalar Oh My Zsh y Powerlevel10k en Ubuntu, Rocky Linux y AlmaLinux sin cambiar aún la shell de inicio"
 date: 2026-12-10
 description: "Configura Zsh con sugerencias, resaltado de sintaxis y Hack Nerd Font. Prueba el prompt en otra shell y conserva una vía de regreso."
 tags: ["Linux", "Zsh"]
@@ -7,17 +7,27 @@ ShowToc: true
 TocOpen: true
 ---
 
-Para usar Oh My Zsh en Ubuntu no hace falta empezar por `chsh`. Instala el tema y los plugins en tu cuenta, abre Zsh como proceso hijo y comprueba que el prompt funciona. Si un icono aparece como un cuadrado al entrar por SSH, la fuente se elige en el terminal que tienes delante, no en el servidor.
+Para usar Oh My Zsh en estas tres distribuciones no hace falta empezar por `chsh`. Instala el tema y los plugins en tu cuenta, abre Zsh como proceso hijo y comprueba que el prompt funciona. Si un icono aparece como un cuadrado al entrar por SSH, la fuente se elige en el terminal que tienes delante, no en el servidor.
 
 {{< test-shortcut target="fuente-del-cliente" label="Ir a la configuración de la fuente del cliente" >}}
 
-**Requisitos:** una cuenta local de Ubuntu con Bash, acceso a los repositorios de Ubuntu y a GitHub, `sudo` para instalar paquetes y un terminal interactivo. La guía usa la ubicación habitual de los archivos de Zsh (`ZDOTDIR` sin personalizar) y una instalación nueva de Oh My Zsh. Ejecuta los bloques de Bash con tu usuario, en orden, y deja esa sesión abierta hasta comprobar el nuevo inicio. Si un bloque falla, no pases al siguiente.
+**Requisitos:** una cuenta local con Bash, acceso a los repositorios de tu distribución y a GitHub, `sudo` para instalar paquetes y un terminal interactivo. La guía usa la ubicación habitual de los archivos de Zsh (`ZDOTDIR` sin personalizar) y una instalación nueva de Oh My Zsh. Ejecuta los bloques de Bash con tu usuario, en orden, y deja esa sesión abierta hasta comprobar el nuevo inicio. Si un bloque falla, no pases al siguiente.
 
 ## Instalar Zsh y guardar el estado anterior
+
+Elige el bloque de tu sistema. **Ubuntu** (incluido el [playground Ubuntu 24.04](https://labs.iximiuz.com/playgrounds/ubuntu-24-04) de las capturas):
 
 ```bash
 sudo apt-get update && sudo apt-get install -y zsh git ca-certificates
 ```
+
+**Rocky Linux 9 o AlmaLinux 9:** `util-linux-user` proporciona `chsh` para el cambio opcional de shell de inicio.
+
+```bash
+sudo dnf install -y zsh git ca-certificates util-linux-user
+```
+
+A partir de aquí, los pasos son comunes a las tres distribuciones.
 
 `state` es la carpeta privada para la copia y `framework` el destino estándar de Oh My Zsh. La preparación se detiene si ya hay una instalación o una copia en esos destinos. No borres una instalación existente para forzar el paso. Los archivos de configuración existentes deben ser archivos normales, no enlaces.
 
@@ -186,4 +196,4 @@ Desde Bash, usa la copia del primer paso. Si has cerrado aquella sesión, abre `
 )
 ```
 
-Esto no desinstala los paquetes, los repositorios ni la fuente del cliente. Puedes volver a elegir la fuente anterior en el perfil sin tocar Ubuntu. `OK` confirma que la cuenta registra la shell original y que los dos archivos coinciden con su estado previo. Abre un inicio de sesión nuevo antes de cerrar la sesión de rescate.
+Esto no desinstala los paquetes, los repositorios ni la fuente del cliente. Puedes volver a elegir la fuente anterior en el perfil sin tocar el servidor. `OK` confirma que la cuenta registra la shell original y que los dos archivos coinciden con su estado previo. Abre un inicio de sesión nuevo antes de cerrar la sesión de rescate.
