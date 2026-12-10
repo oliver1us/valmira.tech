@@ -8,6 +8,8 @@ ShowToc: true
 TocOpen: true
 ---
 
+{{< test-shortcut target="check-access-using-the-generated-file" label="Jump to the permission checks" >}}
+
 To troubleshoot an application, you need to see its pods, read their logs, and connect to a port. You don't need a copy of the administrator's kubeconfig. Create a `ServiceAccount`, bind it to a `Role` in the application's namespace, and issue a temporary token. The resulting file, `guest.kubeconfig`, should let you list those pods but deny the same request in `kube-system`.
 
 **Before you start:** you'll need Bash, a `kubectl` version with `kubectl create token`, and a Kubernetes cluster with RBAC. Your administrator context must be able to create the account, its permissions, and its token. Choose a namespace other than `kube-system`, which we'll use to test the access boundary. To try logs and port forwarding, choose a running pod with a known port. Use the same Bash session in a private directory outside any repository.

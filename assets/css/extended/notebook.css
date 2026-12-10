@@ -1,0 +1,80 @@
+:root {
+    --notebook-accent: #196452;
+}
+
+:root[data-theme="dark"] {
+    --notebook-accent: #8ce2c3;
+}
+
+.notebook-intro {
+    border-inline-start: 5px solid var(--notebook-accent);
+    padding: clamp(1rem, 4vw, 2.5rem);
+    background: var(--entry);
+}
+
+.notebook-intro h1 {
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    line-height: 1.1;
+    max-width: 18ch;
+}
+
+.notebook-intro p {
+    margin-block: 1rem;
+    max-width: 60ch;
+}
+
+.notebook-button, .notebook-topics a {
+    display: inline-block;
+    border-radius: var(--radius);
+    padding: .55rem 1rem;
+}
+
+.notebook-button {
+    background: var(--notebook-accent);
+    color: var(--theme);
+    font-weight: 600;
+}
+
+.notebook-section {
+    margin-block: 2rem;
+}
+
+.notebook-section h2 {
+    margin-bottom: .75rem;
+}
+
+.notebook-topics {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+}
+
+.notebook-topics a, .notebook-grid article {
+    background: var(--entry);
+    border: 1px solid var(--border);
+}
+
+.notebook-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+    gap: 1rem;
+}
+
+.notebook-grid article {
+    border-radius: var(--radius);
+    padding: 1.25rem;
+}
+
+.notebook-grid time {
+    color: var(--secondary);
+    font-size: .875rem;
+}
+
+.notebook-grid h3 {
+    margin-block: .5rem;
+}
+
+.notebook-intro a:hover, .notebook-section a:hover {
+    text-decoration: underline;
+}

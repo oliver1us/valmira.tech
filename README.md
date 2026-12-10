@@ -47,3 +47,16 @@ hugo new content posts/mi-articulo/index.en.md
 En Markdown, usa `{{< relref "/posts" >}}` para enlazar al listado en el idioma actual. Los feeds de artículos son `/es/posts/index.xml` y `/en/posts/index.xml`.
 
 Cada versión empieza con `draft: true`. Cuando esté lista, cambia su valor a `false` y ejecuta `hugo --gc --minify` para comprobar el build de producción.
+
+## Prueba A/B de la guía de kubeconfig
+
+¿Ayuda un enlace directo al principio del texto a encontrar la comprobación de permisos? A muestra la guía habitual; B añade solo ese enlace. Ejecuta una variante por sesión:
+
+```sh
+hugo server                       # A
+hugo server --environment test-b  # B (detén A primero)
+```
+
+Abre `/es/posts/kubeconfig-acceso-limitado/` o `/en/posts/limited-access-kubeconfig/`. Asigna al azar una variante a cada lector dentro de su idioma. Desde el inicio de la guía, pide: «Encuentra el comando que comprueba si `guest` puede listar pods en `kube-system`» o «Find the command that checks whether `guest` can list pods in `kube-system`». No hace falta un clúster.
+
+Anota por idioma y variante cuántos lectores encuentran el comando correcto en 60 segundos y cuántos lo intentan. Si la muestra no permite distinguir las variantes, registra «inconcluso». El build de producción sigue usando A.

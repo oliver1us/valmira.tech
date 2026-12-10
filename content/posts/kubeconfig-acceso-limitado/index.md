@@ -7,6 +7,8 @@ ShowToc: true
 TocOpen: true
 ---
 
+{{< test-shortcut target="comprobar-el-acceso-con-el-archivo-generado" label="Ir a comprobar los permisos" >}}
+
 Para investigar una aplicación necesitas ver sus pods, leer sus logs y conectarte a un puerto, no una copia del kubeconfig de administrador. Crea una `ServiceAccount`, asígnale un `Role` en el namespace de la aplicación y emite un token temporal. El archivo resultante, `guest.kubeconfig`, debe permitir listar esos pods y denegar la misma consulta en `kube-system`.
 
 **Antes de empezar:** necesitas Bash, una versión de `kubectl` con `kubectl create token` y un clúster de Kubernetes con RBAC. Tu contexto de administrador debe poder crear la cuenta, sus permisos y su token. Elige un namespace distinto de `kube-system`, que usaremos para comprobar el límite del acceso. Para probar logs y port-forward, elige un pod en ejecución con un puerto conocido. Usa la misma sesión de Bash en un directorio privado fuera de repositorios.

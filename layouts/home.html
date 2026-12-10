@@ -1,0 +1,33 @@
+{{ define "main" }}
+<header class="notebook-intro">
+  <h1>{{ .Params.headline }}</h1>
+  {{ .Content }}
+  {{ with site.GetPage "/posts" }}
+    <a class="notebook-button" href="{{ .RelPermalink }}">{{ $.Params.browse }} <span aria-hidden="true">→</span></a>
+  {{ end }}
+</header>
+{{ with site.Taxonomies.tags.ByCount }}
+<section class="notebook-section">
+  <h2>{{ $.Params.topics }}</h2>
+  <ul class="notebook-topics">
+    {{ range . }}
+      <li><a href="{{ .Page.RelPermalink }}">{{ .Page.LinkTitle }}</a></li>
+    {{ end }}
+  </ul>
+</section>
+{{ end }}
+{{ with first 4 (where site.RegularPages "Section" "posts").ByDate.Reverse }}
+<section class="notebook-section">
+  <h2>{{ $.Params.latest }}</h2>
+  <div class="notebook-grid">
+    {{ range . }}
+    <article>
+      <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format ":date_medium" }}</time>
+      <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+      <p>{{ .Description }}</p>
+    </article>
+    {{ end }}
+  </div>
+</section>
+{{ end }}
+{{ end }}
