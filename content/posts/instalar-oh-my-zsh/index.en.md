@@ -74,7 +74,7 @@ Installing manually keeps an installer from changing your startup files or runni
 )
 ```
 
-{{< lab-figure src="instalacion.png" alt="Zsh 5.9, Git 2.43.0, and four messages reporting the start of clones under .oh-my-zsh." caption="XTerm in iximiuz Labs: the log shows where each repository started cloning, not whether the download finished." >}}
+{{< lab-figure src="instalacion.png" alt="Zsh 5.9, Git 2.43.0, and four messages reporting the start of clones under .oh-my-zsh." caption="The ~/clones.log file, created for this iximiuz Labs screenshot, shows where each repository started cloning, not whether the download finished." >}}
 
 ## Configure the prompt and suggestions
 
@@ -144,10 +144,10 @@ Once in Zsh, run:
 print -r -- "$ZSH_VERSION $ZSH_THEME"
 whence -w p10k _zsh_autosuggest_start _zsh_highlight sudo-command-line ll
 bindkey '^[^['
-printf 'SSH: \uF489\n'
+printf '\uF489  \uE0B0  \uF07C\n'
 ```
 
-Look for a Zsh version and `powerlevel10k/powerlevel10k`, four functions, and one alias. The double-Esc binding should name `sudo-command-line`. The last line should show a terminal icon, not a square: `fc-match` alone cannot prove the profile is using that font. To test suggestions, run `echo zsh-demo`, start typing `echo zsh-d` again, and press → to accept the rest. When you're done, type `exit` to return to Bash.
+Look for a Zsh version and `powerlevel10k/powerlevel10k`, four functions, and one alias. The double-Esc binding should name `sudo-command-line`. The last line should show the terminal, separator, and folder glyphs: `fc-match` alone cannot prove the profile is using that font. To test suggestions, run `echo zsh-demo`, start typing `echo zsh-d` again, and press → to accept the rest. When you're done, type `exit` to return to Bash.
 
 {{< lab-figure src="plugins.png" alt="Zsh recognizes the highlighting, autosuggestion, and sudo functions; double Esc is bound to sudo-command-line." caption="In XTerm in iximiuz Labs, whence identifies the three loaded functions and bindkey shows which command is bound to double Esc." >}}
 
@@ -163,7 +163,7 @@ getent passwd "$(id -un)" | cut -d: -f7
 
 The last command should return the path you selected. Keep the Bash session open and start **a separate login** (for example, a new SSH connection). `print -r -- "$ZSH_VERSION $ZSH_THEME"` should show the version and theme without you having to invoke `zsh` yourself. If it doesn't, check whether the terminal profile forces a different shell.
 
-{{< lab-figure src="prompt.png" alt="The account has /usr/bin/zsh as its login shell. Zsh 5.9 reports the Powerlevel10k theme, and the terminal, separator, and folder glyphs are visible." caption="Hack Nerd Font Mono renders all three glyphs in the iximiuz Labs XTerm. When you connect over SSH, their appearance depends on your own terminal profile." >}}
+{{< lab-figure src="prompt.png" alt="The account has /usr/bin/zsh as its login shell. Zsh 5.9 reports the Powerlevel10k theme, and the terminal, separator, and folder glyphs are visible." caption="All three glyphs are visible in the iximiuz Labs XTerm. When you connect over SSH, their appearance depends on your own terminal profile." >}}
 
 ## Restore the previous shell and files {#restore}
 

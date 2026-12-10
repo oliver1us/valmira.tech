@@ -73,7 +73,7 @@ La instalación manual evita que un instalador modifique los archivos de inicio 
 )
 ```
 
-{{< lab-figure src="instalacion.png" alt="Zsh 5.9, Git 2.43.0 y cuatro mensajes de inicio de clonación bajo .oh-my-zsh." caption="XTerm en iximiuz Labs: el registro indica en qué carpetas empezó a clonarse cada repositorio; no confirma que la descarga terminara." >}}
+{{< lab-figure src="instalacion.png" alt="Zsh 5.9, Git 2.43.0 y cuatro mensajes de inicio de clonación bajo .oh-my-zsh." caption="El registro ~/clones.log, creado solo para la captura en iximiuz Labs, indica en qué carpetas empezó a clonarse cada repositorio; no confirma que la descarga terminara." >}}
 
 ## Configurar el prompt y las sugerencias
 
@@ -143,10 +143,10 @@ Ya en Zsh, ejecuta:
 print -r -- "$ZSH_VERSION $ZSH_THEME"
 whence -w p10k _zsh_autosuggest_start _zsh_highlight sudo-command-line ll
 bindkey '^[^['
-printf 'SSH: \uF489\n'
+printf '\uF489  \uE0B0  \uF07C\n'
 ```
 
-Debes ver una versión de Zsh y `powerlevel10k/powerlevel10k`, cuatro funciones y un alias. La combinación de dos pulsaciones de Esc debe indicar `sudo-command-line`. En la última línea debe aparecer un icono de terminal, no un cuadrado: la salida de `fc-match` por sí sola no comprueba que el perfil esté usando la fuente. Para probar las sugerencias, ejecuta `echo zsh-demo`, vuelve a escribir `echo zsh-d` y pulsa → para aceptar el resto. Al terminar escribe `exit` para volver a Bash.
+Debes ver una versión de Zsh y `powerlevel10k/powerlevel10k`, cuatro funciones y un alias. La combinación de dos pulsaciones de Esc debe indicar `sudo-command-line`. En la última línea deben aparecer los símbolos de terminal, separador y carpeta: la salida de `fc-match` por sí sola no comprueba que el perfil esté usando la fuente. Para probar las sugerencias, ejecuta `echo zsh-demo`, vuelve a escribir `echo zsh-d` y pulsa → para aceptar el resto. Al terminar escribe `exit` para volver a Bash.
 
 {{< lab-figure src="plugins.png" alt="Zsh reconoce las funciones de resaltado, sugerencias y sudo; el doble Esc está vinculado a sudo-command-line." caption="En XTerm de iximiuz Labs, whence identifica las tres funciones cargadas y bindkey muestra qué comando tiene asignado el doble Esc." >}}
 
@@ -162,7 +162,7 @@ getent passwd "$(id -un)" | cut -d: -f7
 
 El último comando debe devolver la ruta elegida. Conserva la sesión de Bash y abre **otro inicio de sesión** (por ejemplo, una conexión SSH nueva). `print -r -- "$ZSH_VERSION $ZSH_THEME"` debe mostrar la versión y el tema sin que tengas que invocar `zsh` manualmente. Si no es así, revisa si el perfil del terminal fuerza otra shell.
 
-{{< lab-figure src="prompt.png" alt="La cuenta tiene /usr/bin/zsh como shell de inicio. Zsh 5.9 muestra el tema Powerlevel10k y aparecen los símbolos de terminal, separador y carpeta." caption="En el XTerm de iximiuz Labs, Hack Nerd Font Mono dibuja los tres glifos. Al conectar por SSH, su aspecto depende del perfil del terminal de tu equipo." >}}
+{{< lab-figure src="prompt.png" alt="La cuenta tiene /usr/bin/zsh como shell de inicio. Zsh 5.9 muestra el tema Powerlevel10k y aparecen los símbolos de terminal, separador y carpeta." caption="En el XTerm de iximiuz Labs se ven los tres glifos. Al conectar por SSH, su aspecto depende del perfil del terminal de tu equipo." >}}
 
 ## Volver a la shell y a los archivos anteriores {#restaurar}
 
